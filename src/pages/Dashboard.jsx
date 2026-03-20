@@ -37,18 +37,42 @@ export default function Dashboard() {
           <h2 className="text-2xl font-bold text-teal-700 tracking-tight">GAPSY</h2>
 
           {/* NAVIGATION */}
-          {loggedIn && (
-            <nav
-              className={`max-md:absolute max-md:top-0 max-md:left-0 max-md:h-full max-md:bg-white flex flex-col md:flex-row items-center justify-center gap-8 text-gray-700 text-sm transition-all duration-300 ${
-                menuOpen ? "max-md:w-full" : "max-md:w-0 overflow-hidden"
-              }`}
-            >
-              <Link to="/home" className="hover:text-teal-700 transition-colors">Home</Link>
-              <Link to="/insurance" className="hover:text-teal-700 transition-colors">Insurance</Link>
-              <Link to="/history" className="hover:text-teal-700 transition-colors">History</Link>
-              <button onClick={() => setMenuOpen(false)} className="md:hidden text-xl">✕</button>
-            </nav>
-          )}
+     {/* NAVIGATION */}
+{loggedIn && (
+  <nav
+    className={`max-md:absolute max-md:top-0 max-md:left-0 max-md:h-full max-md:bg-white flex flex-col md:flex-row items-center justify-center gap-8 text-gray-700 transition-all duration-300 ${
+      menuOpen ? "max-md:w-full" : "max-md:w-0 overflow-hidden"
+    }`}
+  >
+    <Link 
+      to="/home" 
+      className="text-lg md:text-xl font-semibold hover:text-teal-700 transition-colors"
+    >
+      Home
+    </Link>
+
+    <Link 
+      to="/insurance" 
+      className="text-lg md:text-xl font-semibold hover:text-teal-700 transition-colors"
+    >
+      Insurance
+    </Link>
+
+    <Link 
+      to="/history" 
+      className="text-lg md:text-xl font-semibold hover:text-teal-700 transition-colors"
+    >
+      History
+    </Link>
+
+    <button 
+      onClick={() => setMenuOpen(false)} 
+      className="md:hidden text-2xl"
+    >
+      ✕
+    </button>
+  </nav>
+)}
 
           {/* AUTH BUTTONS */}
           <div className="hidden md:flex space-x-4">
